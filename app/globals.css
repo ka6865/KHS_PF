@@ -2465,3 +2465,36 @@ img {
   }
 
 }
+
+/* BGMS 클라이언트 · 개인 프로젝트 */
+.bgms-clients {
+  padding: clamp(20px, 4vw, 36px);
+  border-top: 1px solid var(--line);
+}
+
+.bgms-clients h3#bgms-clients-title {
+  margin: 4px 0 20px;
+  font-size: 22px;
+  font-weight: 850;
+}
+
+.bgms-clients .about-highlight-card,
+.side-project .about-highlight-card {
+  align-content: start;
+}
+
+.client-type {
+  color: #5d584f;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.side-project {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+
+.side-project .about-highlight-grid {
+  width: 100%;
+}

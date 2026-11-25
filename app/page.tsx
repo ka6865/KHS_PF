@@ -218,7 +218,49 @@ const bgmsEngineeringCases = [
     evidencePath: "tests/ai-summary-advice.test.ts",
     evidenceLabel: "AI 문장 회귀 테스트",
   },
+  {
+    title: "AI 코칭 응답을 경기 기록과 대조해 서버에서 검증",
+    decision: "JSON 응답 모드 · 기록에 있는 시각·거리만 허용 · 측정하지 않는 판단 제거",
+    problem: "모델이 응답을 ```json 울타리로 감싸면 근거 검증 함수가 JSON으로 읽지 못해 검증 없이 통과했습니다. 경과 시각을 ‘13시 01분’ 같은 시각 표기로 바꾸거나 기록과 다른 거리(163m → 136m)를 쓰고, 측정하지 않는 ‘방심·집중력’ 같은 판단을 단정하는 문장도 나왔습니다.",
+    solution: "Gemini 호출을 JSON 응답 모드로 바꾸고 검증 전에 울타리를 벗깁니다. 시각 표기는 경과 시각으로 되돌린 뒤 이 경기의 장면·흐름에 있는 시각만 남기고, 거리도 장면·흐름·대열 기록에 있는 값만 허용합니다. 판단 단정은 해당 쉼표 구간만 지워 나머지 문장을 보존하고, 새 응답과 캐시 응답에 같은 순서로 적용합니다.",
+    validation: "배포 후 같은 20경기를 다시 생성해 울타리 0건, JSON 파싱 실패 0건을 확인했고 판단 단정 2건과 시각 표기 1건이 서버에서 정리됐습니다. 회귀 테스트는 규칙을 다시 적용해도 결과가 같은지까지 검사합니다.",
+    commit: "474429e6",
+    evidenceRef: "474429e6",
+    evidencePath: "tests/match-ai-quality.test.ts",
+    evidenceLabel: "AI 응답 검증 회귀 테스트",
+  },
 ];
+
+const bgmsClients = [
+  {
+    title: "BGMS Mobile",
+    type: "Flutter 앱 · 개발 중",
+    body: "웹과 분리된 Flutter 앱에서 전적·AI·랭킹·지도를 모바일용 API 계약으로 연결합니다. 앱에는 Supabase 공개 키만 두고 PUBG·Gemini·R2 키는 서버에만 둡니다.",
+    stack: ["Flutter", "Dart", "Supabase Auth"],
+    link: "https://github.com/ka6865/bmgs-app",
+  },
+  {
+    title: "BGMS Companion",
+    type: "Overwolf 앱",
+    body: "PUBG 경기 중 작은 오버레이를 띄우고, 사용자가 동의하면 경기 후 기록을 BGMS의 세션 타임라인으로 넘깁니다. 최근 매치 리플레이로 바로 이동할 수 있습니다.",
+    stack: ["Overwolf", "JavaScript"],
+    link: "https://github.com/ka6865/BGMS-overwolf",
+  },
+];
+
+const sideProject = {
+  title: "우리들의 조각 (With-Piece)",
+  type: "Flutter · Supabase · iOS 출시 준비 중",
+  description: "커플이 함께 다녀온 전국 시·군·구 229곳을 퍼즐 조각으로 채우는 추억 기록 앱입니다. 기획부터 앱·DB·운영 작업까지 혼자 만들고 있습니다.",
+  points: [
+    { lead: "사진 기록 비교", body: "사진첩 스캔 결과는 기기에만 두고, 두 사람이 각자 승인한 날짜·지역의 교집합만 서버에서 비교해 여행 후보를 만듭니다." },
+    { lead: "권한·동시성 검증", body: "RLS와 RPC를 pgTAP으로 검사하고, 커플 연결과 사진 공유의 동시 요청은 별도 race 스크립트로 확인합니다." },
+    { lead: "운영 정리 작업", body: "탈퇴 유예가 끝난 계정·고아 사진·만료 초대를 Edge Function이 하루 1회 정리합니다. 실패한 계정은 다음 실행에서 재시도합니다." },
+    { lead: "재현 가능한 지도 데이터", body: "원본 GeoJSON의 해시를 고정하고, 조각 수와 인접 관계를 스크립트로 다시 계산해 확인합니다." },
+  ],
+  stack: ["Flutter", "Dart", "Supabase", "PostgreSQL", "pgTAP", "Sentry"],
+  link: "https://github.com/ka6865/With-Piece",
+};
 
 const projects = [
   {
@@ -429,9 +471,10 @@ export default function Home() {
           <p className="eyebrow">Featured Project</p>
           <h2>BattleGrounds Management System</h2>
           <p>
-            BGMS는 배틀그라운드 팬을 위한 비공식 서비스입니다. 지도 탐색에서
-            시작해 전적, 텔레메트리 기반 분석, AI 코칭, 커뮤니티로 기능을
-            확장했고 운영 과정에서 드러난 실패 조건도 함께 보완했습니다.
+            BGMS는 배틀그라운드를 중심으로 LoL 정보까지 다루는 비공식 게임
+            정보 서비스입니다. 배그 지도 탐색에서 시작해 전적, 텔레메트리 기반
+            분석, AI 코칭, 커뮤니티로 기능을 확장했고 운영 과정에서 드러난
+            실패 조건도 함께 보완했습니다.
           </p>
         </div>
 
@@ -473,12 +516,35 @@ export default function Home() {
                   <a className="inline-link" href={`https://github.com/ka6865/BGMS/commit/${caseStudy.commit}`} target="_blank" rel="noreferrer">
                     <span>수정 커밋 {caseStudy.commit}</span>
                   </a>
-                  <a className="inline-link" href={`https://github.com/ka6865/BGMS/blob/984f3054/${caseStudy.evidencePath}`} target="_blank" rel="noreferrer">
+                  <a className="inline-link" href={`https://github.com/ka6865/BGMS/blob/${caseStudy.evidenceRef ?? "984f3054"}/${caseStudy.evidencePath}`} target="_blank" rel="noreferrer">
                     <span>{caseStudy.evidenceLabel}</span>
                   </a>
                 </div>
               </details>
             ))}
+          </section>
+
+          <section className="bgms-clients" aria-labelledby="bgms-clients-title">
+            <p className="eyebrow">BGMS Clients</p>
+            <h3 id="bgms-clients-title">웹 밖으로 넓힌 BGMS 클라이언트</h3>
+            <div className="about-highlight-grid">
+              {bgmsClients.map((client) => (
+                <article key={client.title} className="about-highlight-card">
+                  <h3>{client.title}</h3>
+                  <span className="client-type">{client.type}</span>
+                  <p>{client.body}</p>
+                  <div className="tech-badge-container">
+                    {client.stack.map((item) => (
+                      <span key={item} className="tech-badge">{item}</span>
+                    ))}
+                  </div>
+                  <a className="inline-link" href={client.link} target="_blank" rel="noreferrer">
+                    <TechIcon name="github" className="btn-icon" />
+                    <span>GitHub 저장소</span>
+                  </a>
+                </article>
+              ))}
+            </div>
           </section>
 
           <div className="featured-content">
@@ -487,7 +553,7 @@ export default function Home() {
                 <TechIcon name="globe" className="btn-icon" />
                 <span>서비스 보기</span>
               </a>
-              <a className="inline-link" href="https://github.com/ka6865/pubg-map-app" target="_blank" rel="noreferrer">
+              <a className="inline-link" href="https://github.com/ka6865/BGMS" target="_blank" rel="noreferrer">
                 <TechIcon name="github" className="btn-icon" />
                 <span>GitHub 저장소</span>
               </a>
@@ -496,9 +562,38 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="projects" className="section projects-section" data-reveal>
+      <section id="side" className="section side-section" data-reveal>
         <div className="section-heading compact">
           <span className="section-index">03</span>
+          <p className="eyebrow">Personal Project</p>
+          <h2>{sideProject.title}</h2>
+          <p>{sideProject.description}</p>
+        </div>
+        <div className="side-project">
+          <span className="client-type">{sideProject.type}</span>
+          <div className="about-highlight-grid">
+            {sideProject.points.map((point) => (
+              <article key={point.lead} className="about-highlight-card">
+                <h3>{point.lead}</h3>
+                <p>{point.body}</p>
+              </article>
+            ))}
+          </div>
+          <div className="tech-badge-container">
+            {sideProject.stack.map((item) => (
+              <span key={item} className="tech-badge">{item}</span>
+            ))}
+          </div>
+          <a className="inline-link" href={sideProject.link} target="_blank" rel="noreferrer">
+            <TechIcon name="github" className="btn-icon" />
+            <span>GitHub 저장소</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="projects" className="section projects-section" data-reveal>
+        <div className="section-heading compact">
+          <span className="section-index">04</span>
           <p className="eyebrow">Team Projects Archive</p>
           <h2>팀 협업에서 담당한 핵심 엔지니어링 구현 사례</h2>
         </div>
@@ -508,7 +603,7 @@ export default function Home() {
 
       <section id="tech" className="section tech-section" data-reveal>
         <div className="section-heading compact">
-          <span className="section-index">04</span>
+          <span className="section-index">05</span>
           <p className="eyebrow">Tech Stack</p>
           <h2>프로젝트 전반에서 사용한 기술 스택 및 운영 역량</h2>
         </div>
@@ -537,7 +632,7 @@ export default function Home() {
 
       <section id="contact" className="section contact-section" data-reveal>
         <div className="contact-copy">
-          <span className="section-index">05</span>
+          <span className="section-index">06</span>
           <p className="eyebrow">Contact</p>
           <h2>같이 일할 준비가 된 개발자, 강희성입니다.</h2>
           <p>

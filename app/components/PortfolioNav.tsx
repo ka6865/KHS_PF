@@ -6,6 +6,7 @@ import { SectionLink } from "./SectionLink";
 const navigationItems = [
   { id: "about", label: "About" },
   { id: "featured", label: "BGMS" },
+  { id: "side", label: "Side" },
   { id: "projects", label: "Projects" },
   { id: "tech", label: "Tech Stack" },
   { id: "contact", label: "Contact" },
