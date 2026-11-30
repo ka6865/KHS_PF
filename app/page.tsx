@@ -20,9 +20,9 @@ const heroProofs = [
 
 const portfolioMetrics = [
   { label: "프로젝트 시작", value: "2025.12" },
-  { label: "가입 회원", value: "581명", note: "현재 관리자 계정 제외 · 2026.10.31 기준" },
-  { label: "최근 30일 세션", value: "4,723", note: "운영 DB · 내부 트래픽 제외 · 2026.10.02~10.31 집계" },
-  { label: "AI 요청", value: "1,129회", note: "AI 요청 ID 기준 · 2026.10.02~10.31 집계" },
+  { label: "가입 회원", value: "656명", note: "현재 관리자 계정 제외 · 2026.11.30 기준" },
+  { label: "최근 30일 세션", value: "9,470", note: "운영 DB · 내부 트래픽 제외 · 2026.11.01~11.30 집계" },
+  { label: "AI 요청", value: "1,148회", note: "AI 요청 ID 기준 · 2026.11.01~11.30 집계" },
 ];
 
 const aboutHighlights = [
