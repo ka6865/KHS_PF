@@ -250,7 +250,7 @@ const bgmsClients = [
 
 const sideProject = {
   title: "우리들의 조각 (With-Piece)",
-  type: "Flutter · Supabase · iOS 출시 준비 중",
+  type: "Flutter · Supabase · 2026.12.22 App Store 출시",
   description: "커플이 함께 다녀온 전국 시·군·구 229곳을 퍼즐 조각으로 채우는 추억 기록 앱입니다. 기획부터 앱·DB·운영 작업까지 혼자 만들고 있습니다.",
   points: [
     { lead: "사진 기록 비교", body: "사진첩 스캔 결과는 기기에만 두고, 두 사람이 각자 승인한 날짜·지역의 교집합만 서버에서 비교해 여행 후보를 만듭니다." },
@@ -259,7 +259,7 @@ const sideProject = {
     { lead: "재현 가능한 지도 데이터", body: "원본 GeoJSON의 해시를 고정하고, 조각 수와 인접 관계를 스크립트로 다시 계산해 확인합니다." },
   ],
   stack: ["Flutter", "Dart", "Supabase", "PostgreSQL", "pgTAP", "Sentry"],
-  link: "https://github.com/ka6865/With-Piece",
+  link: "https://apps.apple.com/kr/app/id6842427698",
 };
 
 const projects = [
@@ -585,8 +585,8 @@ export default function Home() {
             ))}
           </div>
           <a className="inline-link" href={sideProject.link} target="_blank" rel="noreferrer">
-            <TechIcon name="github" className="btn-icon" />
-            <span>GitHub 저장소</span>
+            <TechIcon name="globe" className="btn-icon" />
+            <span>App Store에서 보기</span>
           </a>
         </div>
       </section>
